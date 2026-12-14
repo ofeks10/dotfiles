@@ -12,7 +12,6 @@ in
   home.packages = with pkgs; [
     # CLI utilities
     bat
-    docker
     docker-compose
     eza
     fd

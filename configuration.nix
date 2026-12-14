@@ -63,6 +63,7 @@
       "raycast"
       "alt-tab"
       "claude-code@latest"
+      "claude-duet"
       "codex"
       "docker-desktop"
       "hiddenbar"
@@ -70,6 +71,7 @@
       "rectangle"
       "wezterm"
       "automic-vault/isotopes/automic-vault"
+      "gcloud-cli"
     ];
   };
 }

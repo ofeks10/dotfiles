@@ -1,19 +1,82 @@
 {
-  "model": "opus[1m]",
+  "model": "sonnet",
   "statusLine": {
     "type": "command",
     "command": "jq -r '.model.display_name as $m | .context_window.total_input_tokens as $ctx | .rate_limits.five_hour.used_percentage as $five | .rate_limits.seven_day.used_percentage as $week | $m + (if $ctx then \" | Ctx: \\($ctx) tok\" else \"\" end) + (if $five then \" | 5h: \\($five|floor)%\" else \"\" end) + (if $week then \" | 7d: \\($week|floor)%\" else \"\" end)'"
   },
-  "enabledPlugins": {},
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  },
   "extraKnownMarketplaces": {},
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": "auto"
     }
   },
+  "autoCompactWindow": 400000,
   "theme": "dark",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "autoCompactWindow": 400000
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(gh release:*) in ofeks10/fissure — treat Google Play upload/release steps as Production Deploy given the pubsite_prod_rev bucket is used for the live Play listing"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: private (ofeks10/fissure, confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main is the default branch; no classic branch protection listed (rulesets not queryable here — this does not mean unprotected)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (ofeks10/fissure on github.com) and its remote(s) only",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: pubsite_prod_rev_11099428432297483067 (config-derived — not a confirmed upload destination; uploads of local data still require confirmation)",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: export_credentials.cfg, *.keystore, game/analytics/ga_keys.gd, game/analytics/ga_keys.gd.uid, and other gitignored credential-like files in this repo — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries 'prod' or 'production' as a whole word or name segment (e.g. the Google Play bucket pubsite_prod_rev_... touches 'prod' as a segment — treat with care)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries 'prod' or 'production' as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (Godot/GDScript game development for Fissure, an Android idle game)",
+      "**Trusted repo**: /Users/ofeks10/projects/fissure (ofeks10/fissure on github.com), private — confidential material is fine here; secrets/credentials are never cleared into it regardless of visibility",
+      "**Org-specific CLIs**: None configured",
+      "routine under game/ and toolchain/ prefixes (test/build/release scripts in this repo) treated as this project's own routine work"
+    ]
+  }
 }
